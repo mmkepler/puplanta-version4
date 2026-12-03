@@ -1,21 +1,23 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
-import MobileMenu from "./MobileMenu";
+import type { MouseEvent } from "react";
+import MobileMenu from "./MobileMenu.jsx";
 import gradient2 from "../assets/paws-up-gradient2.svg";
 import "../styles/nav.css";
 
 export default function MobileNav() {
   const [menu, setMenu] = useState(false);
 
-  const showMenu = (e) => {
+  const showMenu = (e : MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     setMenu(true);
   };
 
-  const closeMenu = (e) => {
-    e.preventDefault();
+  const closeMenu = (): void => {
     setMenu(false);
   };
+
+ 
 
 
   return (
@@ -26,7 +28,7 @@ export default function MobileNav() {
       <li className="mobile-links"><button id="hamburger" onClick={e => showMenu(e)}><img id="hamburger-img" src={gradient2} alt="a corgi cartoon corgi head being used as a hamburger menu button"></img></button></li>
       </ul>
     </nav>}
-    {menu && <MobileMenu onClick={e => closeMenu(e)}/>}
+    {menu && <MobileMenu onCloseMenu={closeMenu}/>}
     </>
   )
 };

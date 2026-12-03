@@ -1,5 +1,6 @@
 import { useState } from "react";
-import SEO from "./SEO";
+import type { ReactElement } from "react";
+import SEO from "./SEO.jsx";
 import Laika2 from "../assets/Laika2_t.webp";
 import Nimbus2 from "../assets/Nimby2_t.webp";
 import Drogon2 from "../assets/Drogon2_t.webp";
@@ -23,7 +24,7 @@ export default function About() {
     }
   }
   
-  const contentArr = [<div className="slider-media">
+  const contentArr : ReactElement[] = [<div className="slider-media">
     <img className="about-img" width={200} height={225} src={Laika2} alt="A white and orangey blonde fluffy dog with pointy ears looking sweetly towards the camera with her head sitting on the side of a bed"/>
     <video className="about-video" width="225" height="225" controls>
       <source src={LaikaV} type="video/mp4"></source>
@@ -43,7 +44,7 @@ export default function About() {
   </div>
 ];
 
-const dogArr = ["Laika", "Nimubs", "Drogon"];
+const dogArr : string[] = ["Laika", "Nimubs", "Drogon"];
 
   return (
     <div id="about">
@@ -62,13 +63,13 @@ const dogArr = ["Laika", "Nimubs", "Drogon"];
       <h3>This website is dedicated to my 3 dogs: Nimbus, Laika and Drogon.</h3>
         <div id="slider-container">
         
-        {contentArr.map((content, index) => (
+        {contentArr.map((content, index: number) => (
           <div className="slide-content" key={index}
           style={{display: index + 1 === slideIndex ? "block" : "none"}}
           >
           <p className="slide-num">{`${index + 1}/${contentArr.length}`}</p>
           {content}
-          <p className="slider-text">{dogArr.index}</p>
+          <p className="slider-text">{dogArr[index]}</p>
           </div>
         ))}
 

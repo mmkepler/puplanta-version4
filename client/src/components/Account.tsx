@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
-import { userAuth } from "../lib/context/AuthContext";
+import type { MouseEvent, ChangeEvent } from "react";
+import { userAuth } from "../lib/context/AuthContext.jsx";
 import { useNavigate, Link } from "react-router-dom";
 import "../styles/account.css";
 import default_avatar from "../assets/default_avatar.png";
@@ -8,7 +9,7 @@ import loading_avatar from "../assets/loading_avatar.png";
 export default function Account() {
   const { session, signOut, username, getUserData, userData, uploadImage, reqImageURL, deleteUser} = userAuth();
   const navigate = useNavigate();
-  const inputRef = useRef(null);
+  const inputRef = useRef <HTMLInputElement | null>(null);
   const userId = session?.user?.id;
   const [error, setError] = useState("");
   const [img, setImg] = useState(default_avatar);
@@ -52,7 +53,7 @@ export default function Account() {
     inputRef.current?.click();
   };
 
-  const onFileChange = async (event) => {
+  const onFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     
 
@@ -109,7 +110,7 @@ export default function Account() {
     }
   };
 
-  const handleDelete = async (e) => {
+  const handleDelete = async (e : MouseEvent<HTMLButtonElement>) => {
     setError("")
     const confirmed = window.confirm("Are you sure you want to delete your accout? This cannot be undone")
 
@@ -168,7 +169,6 @@ export default function Account() {
         <span>{stores} {stores === 1 ? "store" : "stores"} </span>
         </div>
       </div>
-
 
       <div>
         <h3>Would you like to?</h3>
