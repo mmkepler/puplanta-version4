@@ -1,11 +1,12 @@
 import { useNavigate, NavLink } from "react-router-dom";
-import { userAuth } from "../lib/context/AuthContext";
+import { userAuth } from "../lib/context/AuthContext.jsx";
 import "../styles/nav.css";
+import type { MouseEvent } from "react";
 
 export default function Nav() {
   const {session, signOut} = userAuth();
   const navigate = useNavigate();
-  const handleSignOut = (e) => {
+  const handleSignOut = (e: MouseEvent) => {
     e.preventDefault();
     signOut();
     navigate("/");

@@ -1,9 +1,9 @@
 import React from 'react';
-import { useState, useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { userAuth } from '../lib/context/AuthContext';
+import { userAuth } from '../lib/context/AuthContext.jsx';
 import "../styles/validate.css";
-import supabase from '../lib/supabase';
+import supabase from '../lib/supabase.jsx';
 
 export default function Validate() {
   const {loading, session} = userAuth();

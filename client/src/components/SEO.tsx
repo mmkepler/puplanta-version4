@@ -1,7 +1,12 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
-const SEO = ({ title, description }) => (
+type SEOProps = {
+  title: string,
+  description: string
+}
+
+const SEO = ({ title, description }: SEOProps) => (
 
   <Helmet>
     <title>{title}</title>

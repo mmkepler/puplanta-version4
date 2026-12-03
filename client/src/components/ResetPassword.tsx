@@ -1,19 +1,22 @@
 import React from 'react';
 import { useState, useRef } from 'react';
-import { userAuth } from '../lib/context/AuthContext';
+import { userAuth } from '../lib/context/AuthContext.jsx';
 import { Turnstile } from '@marsidev/react-turnstile';
+import type { TurnstileInstance } from "@marsidev/react-turnstile";
+import type { SubmitEvent } from 'react';
+
 
 export default function ResetPassword() {
-  const [message, setMessage] = useState(undefined);
+  const [message, setMessage] = useState("");
   const [email, setEmail] = useState("");
   const [turnstileToken, setTurnstileToken] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const {resetPassword} = userAuth();
-  const turnstileRef = useRef(null);
+  const turnstileRef = useRef<TurnstileInstance | null>(null);
   const sitekey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
     
 
-  const resetRequest = async (e, email) => {
+  const resetRequest = async (e: SubmitEvent<HTMLFormElement>, email: string): Promise<void> => {
     e.preventDefault();
     setSubmitting(true);
 
