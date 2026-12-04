@@ -1,19 +1,35 @@
 import React, { useEffect } from 'react';
-import supabase  from "../lib/supabase";
+import supabase  from "../lib/supabase.js";
 import { useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
+import type { MouseEvent } from 'react';
 import "../styles/parks.css";
 import pawsup from "../assets/paws-up.svg";
 import pawsdown from "../assets/paws-down.svg";
 import laika from "../assets/laika_bone3.jpg";
 import laika2 from "../assets/laika_bone4.webp";
-import Modal from './Modal';
-import Error from './Error';
-import { userAuth } from "../lib/context/AuthContext";
-import Loader from './Loader';
+import Modal from './Modal.jsx';
+import Error from './Error.jsx';
+import { userAuth } from "../lib/context/AuthContext.jsx";
+import Loader from './Loader.jsx';
 
-export default function Store(props) {
-  const [store, setStore] = useState();
+type StoreData = {
+  id: number;
+  uuid: string;
+  slug: string;
+  title: string;
+  image: string | null;
+  address: string;
+  website: string;
+  google: string;
+  votes: {
+    up: number;
+    down: number;
+  };
+};
+
+export default function Store() {
+  const [store, setStore] = useState<StoreData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const el = useParams();
@@ -42,7 +58,7 @@ export default function Store(props) {
     getStore();
   }, []);
 
-  const checkSession = (e) => {
+  const checkSession = (e : MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     if(!session){
       navigate("/signin");
@@ -54,12 +70,13 @@ export default function Store(props) {
   const handleModalClose = async () => {
   setModalOpen(false);
   await getStore();
+
 };
     
 return (
   <div id="park-page">
         <div id="park-info">
-        {modalOpen && <Modal onClose={() => handleModalClose()} data={{title: store.title, image: store.image, storeId: store.id, storeuuid: store.uuid, votes: store.votes, type: "stores"}}/>}
+        {modalOpen && <Modal onClose={() => handleModalClose()} data={{title: store?.title, image: store?.image, storeId: store?.id, storeuuid: store?.uuid, votes: store?.votes, type: "stores"}}/>}
           <div id="park-col">
             {error ? <Error/> : loading ? <Loader/> :
             <div>
