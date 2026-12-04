@@ -1,21 +1,25 @@
 import React from 'react'
 import { useState, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { userAuth } from '../lib/context/AuthContext';
+import { userAuth } from '../lib/context/AuthContext.jsx';
 import { Turnstile } from '@marsidev/react-turnstile';
+import type { TurnstileInstance } from '@marsidev/react-turnstile';
+import type { MouseEvent } from 'react';
+import type { ChangeEvent } from 'react';
+import type { SyntheticEvent } from 'react';
 
 export default function SignUp() {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [hp, setHp] = useState("");
-  const [error, setError] = useState(null);
+  const [error, setError] = useState("");
   const [visible, setVisible] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const {signUpUser} = userAuth();
   const navigate = useNavigate();
-  const turnstileRef = useRef(null);
+  const turnstileRef =  useRef<TurnstileInstance>(null);
   const sitekey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
   let buttonText;
 
@@ -27,7 +31,7 @@ export default function SignUp() {
     buttonText = "Create Account";
   }
  
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitting(true);
 
@@ -53,7 +57,7 @@ export default function SignUp() {
       setSubmitting(false);
   }
 
-  const handleCheck = (e) => {
+  const handleCheck = (e: ChangeEvent<HTMLInputElement>) => {
     visible ? setVisible(false) : setVisible(true)
   };
   
@@ -71,7 +75,7 @@ export default function SignUp() {
               id="website"
               name="website"
               type="text"
-              tabIndex="-1"
+              tabIndex={-1}
               autoComplete="off"
               value={hp}
               onChange={(e) => setHp(e.target.value)}
