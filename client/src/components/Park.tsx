@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import supabase  from "../lib/supabase";
+import type { MouseEvent } from 'react';
+import supabase  from "../lib/supabase.js";
 import { useState } from 'react';
 import { useParams, useNavigate, Link} from 'react-router-dom';
 import "../styles/parks.css";
@@ -7,14 +8,28 @@ import pawsup from "../assets/paws-up.svg";
 import pawsdown from "../assets/paws-down.svg";
 import laika from "../assets/laika_bone3.jpg";
 import laika2 from "../assets/laika_bone4.webp";
-import Modal from './Modal';
-import Loader from "./Loader";
-import Error from './Error';
-import { userAuth } from "../lib/context/AuthContext";
+import Modal from './Modal.jsx';
+import Loader from "./Loader.jsx";
+import Error from './Error.jsx';
+import { userAuth } from "../lib/context/AuthContext.jsx";
 
+type ParkData = {
+  id: number;
+  uuid: string;
+  slug: string;
+  title: string;
+  image: string | null;
+  address: string;
+  website: string;
+  google: string;
+  votes: {
+    up: number;
+    down: number;
+  };
+};
 
 export default function Park() {
-  const [park, setPark] = useState();
+  const [park, setPark] = useState<ParkData | null>(null);
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
@@ -30,7 +45,7 @@ export default function Park() {
       setError(true);
     };
 
-    setPark(data);
+    setPark(data as ParkData);
     setLoading(false);
     if(error){
       console.log("This is an error", error);
@@ -44,7 +59,7 @@ export default function Park() {
   }, []);
 
 //If you aren't signed in you are redirected
-  const checkSession = (e) => {
+  const checkSession = (e : MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     if(!session){
       navigate("/signin");
@@ -61,7 +76,7 @@ export default function Park() {
   return (
     <div id="park-page">
       <div id="park-info">
-      {modalOpen && <Modal onClose={() => handleModalClose()} data={{title: park.title, image: park.image, storeId: park.id, storeuuid: park.uuid, votes: park.votes, type: "parks"}}/>}
+      {modalOpen && <Modal onClose={() => handleModalClose()} data={{title: park?.title, image: park?.image, storeId: park?.id, storeuuid: park?.uuid, votes: park?.votes, type: "parks"}}/>}
         <div id="park-col">
           {error ? <Error/> : loading ? <Loader/> :
           <div>
