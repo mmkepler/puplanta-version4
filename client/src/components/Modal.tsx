@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import "../styles/modal.css";
 import pawsup from "../assets/paws-up.svg";
 import pawsdown from "../assets/paws-down.svg";
-import errorImage from "../assets/error-B9Lpt7ut.jpg"
+import errorImage from "../assets/error.jpg"
 import { userAuth } from '../lib/context/AuthContext.jsx';
 import { userModal } from '../lib/context/ModalContext.jsx';
 import type { MouseEvent, KeyboardEvent } from 'react';

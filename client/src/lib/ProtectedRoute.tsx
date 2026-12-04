@@ -1,8 +1,14 @@
 import React from 'react';
-import { userAuth } from './context/AuthContext';
+import { userAuth } from './context/AuthContext.jsx';
 import { Navigate } from 'react-router-dom';
+import type { ReactNode } from 'react';
 
-export default function ProtectedRoute({children}) {
+type RouteChildren = {
+  children: ReactNode;
+}
+
+
+export default function ProtectedRoute({children} : RouteChildren) {
   const {session, loading} = userAuth();
 
   if(loading) return <p>Loading</p>
