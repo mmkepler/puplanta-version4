@@ -10,21 +10,38 @@ import markerIconShadow from "../assets/images/marker-shadow.png";
 const mapIcons = new Icon({
   iconUrl: markerIcon,
   shadowUrl: markerIconShadow,
-
   iconSize: [25, 41],
   iconAnchor: [12, 41],
   popupAnchor: [1, -34],
   shadowSize: [41, 41]
 });
 
-export default function Map(props) {
+type PopupData = {
+    position: [number, number];
+    title: string;
+    image: string;
+    address: string;
+    google: string;
+    id: number;
+    uuid: string;
+    website: string;
+    votes: number;
+    slug: string;
+    type: string;
+}
+
+type MapProps = {
+  data: PopupData[];
+};
+
+export default function Map({data}: MapProps) {
   return (
     <div id="map">
       <MapContainer id="map-container" center={[33.83911, -84.383283]} zoom={9} scrollWheelZoom={false}>
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />{props.data.map((el) => <Marker position={el.position} key={el.id} icon={mapIcons}>
+        />{data.map((el) => <Marker position={el.position} key={el.id} icon={mapIcons}>
           <Popup>
             <ul className="pins">
               <li className="pin-title">{el.title}</li>
