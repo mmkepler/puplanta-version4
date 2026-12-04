@@ -1,18 +1,21 @@
 import React from 'react';
 import { useState, useRef } from 'react';
-import { userAuth } from '../lib/context/AuthContext';
+import { userAuth } from '../lib/context/AuthContext.jsx';
 import { useNavigate, Link } from 'react-router-dom';
 import { Turnstile } from '@marsidev/react-turnstile';
+import type { TurnstileInstance } from '@marsidev/react-turnstile';
+import type { ChangeEvent } from 'react';
+import type { SyntheticEvent } from 'react';
 
 export default function SignIn() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [hp, setHp] = useState("");
-  const [error, setError] = useState(null);
+  const [error, setError] = useState("");
   const [visible, setVisible] = useState(false);
-  const [turnstileToken, setTurnstileToken] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const turnstileRef = useRef(null);
+  const turnstileRef = useRef<TurnstileInstance>(null);
   const sitekey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
   const { signInUser } = userAuth();
   const navigate = useNavigate();
@@ -27,7 +30,7 @@ export default function SignIn() {
     buttonText = "Log In";
   }
 
-  const handleSignIn = async (e) => {
+  const handleSignIn = async (e : SyntheticEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
     setSubmitting(true);
 
@@ -40,7 +43,7 @@ export default function SignIn() {
         setPassword("");
         setHp("");
         navigate("/account");
-        setTurnstileToken(false);
+        setTurnstileToken("");
         return;
       } else {
         turnstileRef.current?.reset();
@@ -54,7 +57,7 @@ export default function SignIn() {
       setSubmitting(false);
   }
 
-  const handleCheck = (e) => {
+  const handleCheck = (e : ChangeEvent<HTMLInputElement>) => {
     visible ? setVisible(false) : setVisible(true);
   };
 
@@ -64,7 +67,7 @@ export default function SignIn() {
       <h2>Don't have an account?<br></br>
       <Link to="/signup">Sign up</Link></h2>
       <p>{error ? error : ""}</p>
-      <form onSubmit={(e) => handleSignIn(e, email, password)}>
+      <form onSubmit={handleSignIn}>
         <div className="inputs">
           <div hidden aria-hidden="true">
             <label htmlFor="website">Leave this field empty</label>
@@ -72,7 +75,7 @@ export default function SignIn() {
               id="website"
               name="website"
               type="text"
-              tabIndex="-1"
+              tabIndex={-1}
               autoComplete="off"
               value={hp}
               onChange={(e) => setHp(e.target.value)}
