@@ -1,7 +1,7 @@
 import React from 'react';
 import { useState, useRef } from 'react';
 import {useNavigate} from "react-router-dom";
-import { userAuth } from '../lib/context/AuthContext';
+import { userAuth } from '../lib/context/AuthContext.jsx';
 import { Turnstile } from '@marsidev/react-turnstile';
 
 export default function PasswordChange() {

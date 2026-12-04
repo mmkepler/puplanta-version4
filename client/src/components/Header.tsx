@@ -1,5 +1,5 @@
-import Nav from "./Nav.jsx";
-import MobileNav from "./MobileNav.jsx";
+import Nav from "./Nav.js";
+import MobileNav from "./MobileNav.js";
 import "../styles/header.css";
 
 export default function Header() {
