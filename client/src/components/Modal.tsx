@@ -3,20 +3,36 @@ import { useEffect, useState } from 'react';
 import "../styles/modal.css";
 import pawsup from "../assets/paws-up.svg";
 import pawsdown from "../assets/paws-down.svg";
-import { userAuth } from '../lib/context/AuthContext';
-import { userModal } from '../lib/context/ModalContext';
+import { userAuth } from '../lib/context/AuthContext.jsx';
+import { userModal } from '../lib/context/ModalContext.jsx';
+import type { MouseEvent, KeyboardEvent } from 'react';
 
-export default function Modal(props) {
+type ModalProps = {
+  onClose: () => void;
+  data: {
+    title: string;
+    image: string;
+    storeId: number;
+    storeuuid: string;
+    votes: {
+      up: number,
+      down: number
+    };
+    type: string;
+  }
+}
+
+export default function Modal({onClose, data} : ModalProps) {
   const [error, setError] = useState("");
   const { session, userData, getUserData} = userAuth();
   const {updateVote} = userModal();
-  const {storeId, storeuuid, votes} = props.data;
-  const type = props.data.type;
-  const closeModal = props.onClose;
+  const {storeId, storeuuid, votes} = data;
+  const type = data.type;
+  const closeModal = onClose;
   
-  const handleEscape = (event) => {
+  const handleEscape = (event : WindowEventMap["keydown"]) : void => {
     if(event.key === "Escape"){
-      props.onClose();
+      onClose();
     }
   };
 
@@ -29,13 +45,13 @@ export default function Modal(props) {
   //console.log("userDataArr", userData[type])
 
 
-  const handleVote = async (e, choice) => {
+  const handleVote = async (e : MouseEvent<HTMLButtonElement>, choice: string) => {
     e.preventDefault();
     //console.log("choice right ", `session ${session.user.id}`, `votes ${votes}`, `storeuuid ${storeuuid}`, `storeId ${storeId}`, `type ${type}`, `userData ${userData[0][type]}`)
       let results = await updateVote(session.user.id, votes, storeuuid, type, userData[type] || [], choice);
       
       if(!results || results.success === false){
-        setError(results?.errors?.map((el ) => el.error).join (" ") || "There was an error submitting your vote");
+        setError("There was an error submitting your vote");
       }else{
       closeModal();
       return;
@@ -43,16 +59,16 @@ export default function Modal(props) {
   }
 
   return (
-    <div id="modal" onClick={props.onClose}>
+    <div id="modal" onClick={onClose}>
       <div id="content" onClick={e => e.stopPropagation()}>
         <div id="close-div">
-         <button id="modal-close" onClick={props.onClose}>X</button>
+         <button id="modal-close" onClick={onClose}>X</button>
         </div>
         {error ? <p>{error}</p> : 
         <div>
           <h1>Vote!</h1>
-          <p>How did you feel about your visit to <br/><strong>{props.data.title}</strong></p>
-          <img id="modal-img" src={props.data.image} alt={`An image of ${props.data.title}`}/>
+          <p>How did you feel about your visit to <br/><strong>{data.title}</strong></p>
+          <img id="modal-img" src={data.image} alt={`An image of ${data.title}`}/>
           <h2 id="ratings">chose upvote or downvote</h2>
             <div id="ratings-row">
               <div>
