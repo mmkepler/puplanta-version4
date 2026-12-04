@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { userAuth } from '../lib/context/AuthContext.jsx';
 import "../styles/validate.css";
-import supabase from '../lib/supabase.jsx';
+import supabase from '../lib/supabase.js';
 
 export default function Validate() {
   const {loading, session} = userAuth();
