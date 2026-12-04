@@ -72,7 +72,7 @@ export default function Stores() {
         type: "stores",
         };
       
-      popupData.push(temp)
+      popupData.push(temp);
     });
    };
       //sort arrays by id, not uuid, but id I gave when creating list
