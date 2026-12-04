@@ -3,6 +3,9 @@ import { useState, useRef } from 'react';
 import {useNavigate} from "react-router-dom";
 import { userAuth } from '../lib/context/AuthContext.jsx';
 import { Turnstile } from '@marsidev/react-turnstile';
+import type { TurnstileInstance } from '@marsidev/react-turnstile';
+import type { ChangeEvent } from 'react';
+import type { SyntheticEvent } from 'react';
 
 export default function PasswordChange() {
   const [message, setMessage] = useState("");
@@ -15,11 +18,11 @@ export default function PasswordChange() {
   const [pwvisible, setPwvisible] = useState(false);
   const {signOut, changePass, session, clearAuthState} = userAuth();
   const userId = session?.user?.id;
-  const turnstileRef = useRef(null);
+  const turnstileRef = useRef<TurnstileInstance>(null);
   const sitekey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
   const navigate = useNavigate();
 
-  const changePW = async (password, oldPassword, confirmPassword) => {
+  const changePW = async (password: string, oldPassword: string, confirmPassword: string) => {
     
     //clear message and start submit disabling of button
     setMessage("");
@@ -116,13 +119,13 @@ export default function PasswordChange() {
     turnstileRef.current?.reset();
     };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e : SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     changePW(password, oldPassword, confirmPassword);
     
   }
 
-  const handleCheck = (e) => {
+  const handleCheck = (e : ChangeEvent<HTMLInputElement>) => {
     pwvisible ? setPwvisible(false) : setPwvisible(true);
   }
 
@@ -131,7 +134,7 @@ export default function PasswordChange() {
       <h1>Change Password</h1>
       <p>{message}</p>
       {visible && 
-      <form onSubmit={(e) => handleSubmit(e)}>
+      <form onSubmit={handleSubmit}>
         <div className="inputs">
          <input type={pwvisible ? "text" : "password"} placeholder="old password" name="oldpassword" value={oldPassword} onChange={e => setOldPassword(e.target.value)} required/>
          <input type={pwvisible ? "text" : "password"} placeholder="new password" name="password" value={password} onChange={e => setPassword(e.target.value)} required/>
