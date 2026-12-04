@@ -76,7 +76,7 @@ export default function Store() {
 return (
   <div id="park-page">
         <div id="park-info">
-        {modalOpen && <Modal onClose={() => handleModalClose()} data={{title: store?.title, image: store?.image, storeId: store?.id, storeuuid: store?.uuid, votes: store?.votes, type: "stores"}}/>}
+        {modalOpen && store !== null && <Modal onClose={() => handleModalClose()} data={{title: store.title, image: store.image, storeId: store.id, storeuuid: store.uuid, votes: store.votes, type: "stores"}}/>}
           <div id="park-col">
             {error ? <Error/> : loading ? <Loader/> :
             <div>
