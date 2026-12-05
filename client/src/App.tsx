@@ -1,24 +1,24 @@
 import { Routes, Route } from 'react-router-dom';
 import { createClient } from '@supabase/supabase-js';
-import About from './components/About.jsx';
-import Account from './components/Account.jsx';
-import CheckEmail from './components/CheckEmail.jsx';
-import Home from './components/Home.jsx';
-import Parks from './components/Parks.jsx';
-import Park from "./components/Park.jsx";
-import Stores from './components/Stores.jsx';
-import Store from "./components/Store.jsx";
-import Header from './components/Header.jsx';
-import Footer from './components/Footer.jsx';
-import SignIn from './components/SignIn.jsx';
-import SignUp from './components/SignUp.jsx';
-import PasswordChange from './components/PasswordChange.jsx';
-import ResetPassword from './components/ResetPassword.jsx';
-import NotFound from './components/NotFound.jsx';
-import Validate from './components/Validate.jsx';
+import About from './components/About.js';
+import Account from './components/Account.js';
+import CheckEmail from './components/CheckEmail.js';
+import Home from './components/Home.js';
+import Parks from './components/Parks.js';
+import Park from "./components/Park.js";
+import Stores from './components/Stores.js';
+import Store from "./components/Store.js";
+import Header from './components/Header.js';
+import Footer from './components/Footer.js';
+import SignIn from './components/SignIn.js';
+import SignUp from './components/SignUp.js';
+import PasswordChange from './components/PasswordChange.js';
+import ResetPassword from './components/ResetPassword.js';
+import NotFound from './components/NotFound.js';
+import Validate from './components/Validate.js';
 import "./styles/App.css";
 import ProtectedRoute from './lib/ProtectedRoute.jsx';
-import Privacy from './components/Privacy.jsx';
+import Privacy from './components/Privacy.js';
 
 function App() {
  

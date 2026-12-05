@@ -5,7 +5,7 @@ import pawsup from "../assets/paws-up.svg";
 import pawsdown from "../assets/paws-down.svg";
 import errorImage from "../assets/error.jpg"
 import { userAuth } from '../lib/context/AuthContext.jsx';
-import { userModal } from '../lib/context/ModalContext.jsx';
+import { userModal } from '../lib/context/ModalContext.js';
 import type { MouseEvent, KeyboardEvent } from 'react';
 
 type ModalProps = {
