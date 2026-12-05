@@ -36,6 +36,11 @@ export default function SignUp() {
     setSubmitting(true);
 
     const token = turnstileRef.current?.getResponse();
+
+    if (!token) {
+    setError("Please complete the verification first");
+    return;
+  }
     const res = await signUpUser(email, password, username, token, hp);
 
     console.log("sign up res ", res);

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import type { MouseEvent, ChangeEvent } from "react";
+import type { ChangeEvent } from "react";
 import { userAuth } from "../lib/context/AuthContext.jsx";
 import { useNavigate, Link } from "react-router-dom";
 import "../styles/account.css";
@@ -7,26 +7,26 @@ import default_avatar from "../assets/default_avatar.png";
 import loading_avatar from "../assets/loading_avatar.png";
 
 export default function Account() {
-  const { session, signOut, username, getUserData, userData, uploadImage, reqImageURL, deleteUser} = userAuth();
+  const { session, signOut, username, getUserData, userData, uploadImage, reqImageURL, deleteUser } = userAuth();
   const navigate = useNavigate();
-  const inputRef = useRef <HTMLInputElement | null>(null);
-  const userId = session?.user?.id;
-  const [error, setError] = useState("");
-  const [img, setImg] = useState(default_avatar);
-  const [isUploading, setIsUploading] = useState(false);
-  const parks = userData?.parks === null ? 0 : Array(userData?.parks).length;
-  const stores = userData?.stores === null ? 0 : Array(userData?.stores).length;
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const userId: string | undefined = session?.user?.id;
+  const [error, setError] = useState<string>("");
+  const [img, setImg] = useState<string>(default_avatar);
+  const [isUploading, setIsUploading] = useState<boolean>(false);
+  const parks: number = userData?.parks?.length ?? 0;
+  const stores: number = userData?.stores?.length ?? 0;
 
   useEffect(() => {
     let cancelled = false;
 
-    const loadAccountData = async () => {
+    const loadAccountData = async (): Promise<void> => {
       if (!userId) return;
 
       setImg(loading_avatar);
 
       try {
-        const [userInfo, imageUrl] = await Promise.all([
+        const [, imageUrl] = await Promise.all([
           getUserData(userId),
           reqImageURL(userId),
         ]);
@@ -49,20 +49,19 @@ export default function Account() {
     };
   }, [userId]);
 
-  const openSelector = () => {
+  const openSelector = (): void => {
     inputRef.current?.click();
   };
 
-  const onFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
+  const onFileChange = async (event: ChangeEvent<HTMLInputElement>): Promise<void> => {
     const file = event.target.files?.[0];
-    
 
     if (!file || !userId) return;
 
     const maxSize = 5 * 1024 * 1024;
 
-    if(file.size > maxSize){
-      setError("File exceeds the max limit of 50MB. Please choose another");
+    if (file.size > maxSize) {
+      setError("File exceeds the max limit of 5MB. Please choose another");
       event.target.value = "";
       return;
     }
@@ -77,20 +76,20 @@ export default function Account() {
 
       // If your uploadImage function returns an error object
       if (uploadResult?.success === false) {
-        setError(uploadResult.data)
+        setError(
+          typeof uploadResult.data === "string"
+            ? uploadResult.data
+            : "Unable to upload profile image."
+        );
       }
 
       // Get a new signed URL after the upload completes
       const newImageUrl = await reqImageURL(userId);
 
-      if (!newImageUrl.success === false) {
-        setError(newImageUrl.data)
-      }
-
       // Force the browser to load the newly uploaded image
-      setImg(`${newImageUrl}&cacheBust=${Date.now()}`);
-    } catch (error) {
-      //console.error("Error uploading profile image:", error);
+      const separator = newImageUrl.includes("?") ? "&" : "?";
+      setImg(`${newImageUrl}${separator}cacheBust=${Date.now()}`);
+    } catch {
       setError("Unable to upload profile image.");
       setImg(default_avatar);
     } finally {
@@ -101,43 +100,39 @@ export default function Account() {
     }
   };
 
-  const handleSignOut = async () => {
+  const handleSignOut = async (): Promise<void> => {
     try {
       await signOut();
       navigate("/");
-    } catch (error) {
+    } catch {
       //console.error("Sign-out error:", error);
     }
   };
 
-  const handleDelete = async (e : MouseEvent<HTMLButtonElement>) => {
-    setError("")
-    const confirmed = window.confirm("Are you sure you want to delete your accout? This cannot be undone")
+  const handleDelete = async (): Promise<void> => {
+    if (!userId) return;
 
-    if(!confirmed){
-      return
+    setError("");
+    const confirmed = window.confirm("Are you sure you want to delete your accout? This cannot be undone");
+
+    if (!confirmed) {
+      return;
     }
 
-    try{
-      const res = deleteUser(userId);
+    try {
+      const res = await deleteUser(userId);
 
-      if(res.success = false){
-        setError(res.data)
-        return
+      if (res?.success === false) {
+        setError(typeof res.data === "string" ? res.data : "Unable to delete account.");
+        return;
       }
       //open modal window
-      navigate("/")
-      signOut()
-      return
-
-    }catch(err){
-      if(err){
-        setError("err")
-        return
-      }
+      await signOut();
+      navigate("/");
+    } catch {
+      setError("Unable to delete account.");
     }
-    
-  }
+  };
 
   return (
     <main id="account">
@@ -198,7 +193,7 @@ export default function Account() {
           </li>
 
           <li>
-            <button onClick={(e) => handleDelete(e)} className="account-function">
+            <button onClick={handleDelete} className="account-function">
             <svg className="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Trash can">
               <path fill="#800080" d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-3 6h12l-1 12H7L6 9Zm3 2v8h2v-8H9Zm4 0v8h2v-8h-2Z"/>
             </svg>

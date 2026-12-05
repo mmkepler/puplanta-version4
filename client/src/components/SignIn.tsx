@@ -34,7 +34,13 @@ export default function SignIn() {
     e.preventDefault();
     setSubmitting(true);
 
-    const token = turnstileRef.current?.getResponse()  ;
+    const token = turnstileRef.current?.getResponse();
+
+    if (!token) {
+    setError("Please complete the verification first");
+    return;
+
+  }
     const res = await signInUser(email, password, token, hp);
     
       if(res?.success === true) {
@@ -47,8 +53,8 @@ export default function SignIn() {
         return;
       } else {
         turnstileRef.current?.reset();
-        //generic error message to not give any data away
-        setError(`${res?.data.message}, please try again.`);
+        
+        setError("Email or password is incorrect, please try again.");
         setEmail("");
         setPassword("");
         setHp("");

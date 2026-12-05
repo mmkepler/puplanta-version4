@@ -30,6 +30,8 @@ export default function Modal({onClose, data} : ModalProps) {
   const {storeId, storeuuid, votes} = data;
   const type = data.type;
   const closeModal = onClose;
+
+ 
   
   const handleEscape = (event : WindowEventMap["keydown"]) : void => {
     if(event.key === "Escape"){
@@ -37,27 +39,40 @@ export default function Modal({onClose, data} : ModalProps) {
     }
   };
 
+  const userId = session?.user?.id;
+
   //check for escape to close
   useEffect(() => {
-    getUserData(session.user.id);
+    if(!userId) return;
+    getUserData(userId);
     window.addEventListener("keydown", handleEscape);
   }, [])
 
   //console.log("userDataArr", userData[type])
 
 
-  const handleVote = async (e : MouseEvent<HTMLButtonElement>, choice: string) => {
-    e.preventDefault();
-    //console.log("choice right ", `session ${session.user.id}`, `votes ${votes}`, `storeuuid ${storeuuid}`, `storeId ${storeId}`, `type ${type}`, `userData ${userData[0][type]}`)
-      let results = await updateVote(session.user.id, votes, storeuuid, type, userData[type] || [], choice);
-      
-      if(!results || results.success === false){
-        setError("There was an error submitting your vote");
-      }else{
-      closeModal();
-      return;
-      }
+  const handleVote = async (e: MouseEvent<HTMLButtonElement>, choice: string) => {
+  e.preventDefault();
+
+  // Read and check the id inside this function so TypeScript knows it's a string below
+  const currentUserId = session?.user?.id;
+  if (!currentUserId) {
+    setError("You need to be signed in to vote");
+    return;
   }
+
+  // userData can be null, and indexing it by a string gives `unknown`
+  const userVotes = userData?.[type];
+  const userVotesArr: unknown[] = Array.isArray(userVotes) ? userVotes : [];
+
+  const results = await updateVote(currentUserId, votes, storeuuid, type, userVotesArr, choice);
+
+  if (!results.success) {
+    setError("There was an error submitting your vote");
+    return;
+  }
+  closeModal();
+};
 
   return (
     <div id="modal" onClick={onClose}>

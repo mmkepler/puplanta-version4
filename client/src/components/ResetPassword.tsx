@@ -29,6 +29,11 @@ export default function ResetPassword() {
       return;
     }
 
+    if (!token) {
+    setMessage("Please complete the verification first");
+    return;
+  }
+
     const res = await resetPassword(email, token);
   
       if(res.success){
