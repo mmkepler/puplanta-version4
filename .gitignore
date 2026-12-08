@@ -42,3 +42,4 @@ temp/
 .gitkeep
 
 .DS_Store
+.vitest/
