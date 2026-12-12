@@ -80,7 +80,7 @@ export default function Modal({onClose, data} : ModalProps) {
         <div id="close-div">
          <button id="modal-close" onClick={onClose}>X</button>
         </div>
-        {error ? <p>{error}</p> : 
+        {error ? <p id="error">{error}</p> : 
         <div>
           <h1>Vote!</h1>
           <p>How did you feel about your visit to <br/><strong>{data.title}</strong></p>

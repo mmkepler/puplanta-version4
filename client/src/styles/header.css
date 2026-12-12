@@ -174,3 +174,18 @@
 .puplanta a {
    font-family: "Leckerli One", serif;
 }
+
+#signout {
+  color: black;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  font-size: 1em;
+  border: none;
+}
+
+#signout:hover {
+  text-shadow: 3px 3px 3px var(--dark-orange), -3px -3px 3px purple;
+  -webkit-text-stroke-width: 1px;
+  -webkit-text-stroke-color: white;
+}

@@ -20,7 +20,7 @@ export default function Nav() {
         <li className="nav-links"><NavLink to="/stores" className={({ isActive }) => (isActive ? "active-link" : "inactive-link")}>Stores</NavLink></li>
         { !session && <li className="nav-links"><NavLink to="/signin" className={({ isActive }) => (isActive ? "active-link" : "inactive-link")}>Sign In</NavLink></li>}
         { session && <li className="nav-links"><NavLink to="/account" className={({ isActive }) => (isActive ? "active-link" : "inactive-link")}>Account</NavLink></li>}
-        {  session &&<li className="nav-links signout" onClick={e => handleSignOut(e)}>Sign Out</li>}
+        {  session &&<li className="nav-links signout" ><button onClick={e => handleSignOut(e)} id="signout">Sign Out</button></li>}
       </ul>
     </nav>
   )
