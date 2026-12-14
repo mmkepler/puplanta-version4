@@ -38,6 +38,7 @@ export default function SignIn() {
 
     if (!token) {
     setError("Please complete the verification first");
+    setSubmitting(false);
     return;
 
   }
@@ -71,7 +72,7 @@ export default function SignIn() {
     <div className="form">
       <h1>Sign In</h1>
       <h2>Don't have an account?<br></br>
-      <Link to="/signup">Sign up</Link></h2>
+      <Link to="/signup" id="signup">Sign up</Link></h2>
       <p>{error ? error : ""}</p>
       <form onSubmit={handleSignIn}>
         <div className="inputs">
@@ -128,10 +129,10 @@ export default function SignIn() {
             onExpire={() => setTurnstileToken("")}
             onError={() => setTurnstileToken("")}
           />
-          <button type="submit" disabled={!turnstileToken || submitting} >{buttonText}</button>
+          <button id="submit-button" type="submit" disabled={!turnstileToken || submitting} >{buttonText}</button>
         </form>
       <p className="forgot">
-        <Link to="/password-reset">Forgot Password?</Link>
+        <Link to="/password-reset" id="forgot">Forgot Password?</Link>
       </p>
     </div>
   )
