@@ -26,7 +26,7 @@ export default function SignUp() {
   if(!turnstileToken){
     buttonText = "Loading...";
   } else if(submitting){
-    buttonText = "Submitting";
+    buttonText = "Submitting...";
   } else {
     buttonText = "Create Account";
   }
@@ -39,6 +39,7 @@ export default function SignUp() {
 
     if (!token) {
     setError("Please complete the verification first");
+    setSubmitting(false);
     return;
   }
     const res = await signUpUser(email, password, username, token, hp);
@@ -71,8 +72,8 @@ export default function SignUp() {
       <h1>Create an account</h1>
       <form onSubmit={handleSubmit}>
         <h2>Have an account?<br></br>
-        <Link to="/signin" className="switch">Sign In</Link></h2>
-        {error && <p role="alert">There was an error signing up, please try again</p>}
+        <Link to="/signin" className="switch" id="signin-page">Sign In</Link></h2>
+        {error && <p role="alert">There was an error signing up, please try again.</p>}
         <div className="inputs">
           <div hidden aria-hidden="true">
             <label htmlFor="website">Leave this field empty</label>
@@ -134,10 +135,9 @@ export default function SignUp() {
           className="turnstile"
           onSuccess={setTurnstileToken}
           onError={() => setTurnstileToken("")}
-          onErrorCapture={() => setTurnstileToken("")}
+          onExpire={() => setTurnstileToken("")}
         />
         <button type="submit" disabled={!turnstileToken || submitting}>{buttonText}</button>
-        <p className="forgot"><Link to="/password-reset">Forgot your password?</Link></p>
         <p><Link to="/privacy">Privacy notice</Link></p>
       </form>
     </div>
