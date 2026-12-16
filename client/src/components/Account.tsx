@@ -102,10 +102,16 @@ export default function Account() {
 
   const handleSignOut = async (): Promise<void> => {
     try {
-      await signOut();
-      navigate("/");
-    } catch {
-      //console.error("Sign-out error:", error);
+      const res = await signOut();
+
+      if(res.success){
+        navigate("/");
+      }else {
+        setError("There was an erorr signing out. Please try again.");
+      }
+
+    } catch(err) {
+      setError("There was an erorr signing out. Please try again.");
     }
   };
 
@@ -113,7 +119,7 @@ export default function Account() {
     if (!userId) return;
 
     setError("");
-    const confirmed = window.confirm("Are you sure you want to delete your accout? This cannot be undone");
+    const confirmed = window.confirm("Are you sure you want to delete your account? This cannot be undone.");
 
     if (!confirmed) {
       return;
@@ -129,7 +135,7 @@ export default function Account() {
       //open modal window
       await signOut();
       navigate("/");
-    } catch {
+    } catch (err){
       setError("Unable to delete account.");
     }
   };
@@ -140,7 +146,7 @@ export default function Account() {
       {error && <p role="alert" className="error">{error}</p>}
       <div id="bg">
       <div className="pfp-holder">
-        <input ref={inputRef} type="file" accept="image/png,image/jpeg,image/webp" capture="environment" hidden onChange={onFileChange}/>
+        <input id="pfp-input" ref={inputRef} type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={onFileChange}/>
         <img className="pfp-image" src={img} alt={`Profile picture of ${username || "user"}`} onError={() => setImg(default_avatar)} fetchPriority="high"/>
         <button type="button" className="pfp-btn" onClick={openSelector} disabled={isUploading}>
           +
@@ -159,9 +165,9 @@ export default function Account() {
       <div>
         <h3>You have voted on:</h3>
         <div>
-        <span>{parks} {parks === 1 ? "park" : "parks"} </span>
+        <span id="parks-display">{parks} {parks === 1 ? "park" : "parks"} </span>
         <span> and </span>
-        <span>{stores} {stores === 1 ? "store" : "stores"} </span>
+        <span id="stores-display">{stores} {stores === 1 ? "store" : "stores"} </span>
         </div>
       </div>
 
@@ -173,18 +179,18 @@ export default function Account() {
               <path fill="#800080" d="M17 8h-1V6a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2ZM10 6a2 2 0 0 1 4 0v2h-4V6Zm7 13H7v-9h10v9Z"/>
               <path fill="#800080" d="M12 12a2 2 0 0 0-1 3.73V17h2v-1.27A2 2 0 0 0 12 12Z"/>
             </svg>
-            <Link to="/password-reset"> Change Password</Link>
+            <Link id="change-pass" to="/password-reset">Change Password</Link>
           </li>
 
           <li>
             <svg className="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Privacy policy">
               <path fill="#800080" d="M12 2 3.5 5v6.2c0 5.1 3.5 9.8 8.5 11.3 5-1.5 8.5-6.2 8.5-11.3V5L12 2Z"/>
               <path fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="m8.5 12.2 2.3 2.3 4.8-5"/>
-            </svg> <Link to="/privacy">Privacy Policy</Link>
+            </svg> <Link to="/privacy" id="privacy-link">Privacy Policy</Link>
           </li>
 
           <li>
-            <button onClick={handleSignOut} className="account-function">
+            <button onClick={handleSignOut} id="acc-signout" className="account-function">
             <svg className="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Sign out">
               <path fill="#800080" d="M10 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7v-2h7V5h-7V3Z"/>
               <path fill="#800080" d="m11 7 5 5-5 5v-3H3v-4h8V7Z"/>
@@ -193,7 +199,7 @@ export default function Account() {
           </li>
 
           <li>
-            <button onClick={handleDelete} className="account-function">
+            <button onClick={handleDelete} id="del-user" className="account-function">
             <svg className="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Trash can">
               <path fill="#800080" d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-3 6h12l-1 12H7L6 9Zm3 2v8h2v-8H9Zm4 0v8h2v-8h-2Z"/>
             </svg>

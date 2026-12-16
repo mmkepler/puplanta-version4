@@ -31,6 +31,8 @@ interface SignedUrlData {
   signedUrl: string;
 }
 
+type SignOutResponse = { success: boolean; data: string | null };
+
 interface AuthContextType {
   session: Session | null;
   loading: boolean;
@@ -51,7 +53,7 @@ interface AuthContextType {
     token: string,
     hp: string
   ) => Promise<ApiResponse<unknown>>;
-  signOut: () => Promise<void>;
+  signOut: () => Promise<SignOutResponse>;
   reqImageURL: (userId: string) => Promise<string>;
   uploadImage: (userId: string, file: File) => Promise<ApiResponse<unknown> | undefined>;
   deleteUser: (userId: string) => Promise<ApiResponse<unknown> | undefined>;
@@ -161,7 +163,7 @@ export const AuthContextProvider = ({ children }: { children: ReactNode }) => {
   };
 
   // Sign out
-  const signOut = async (): Promise<void> => {
+  const signOut = async (): Promise<SignOutResponse> => {
     const {
       data: { session: currentSession },
       error: sessionError,
@@ -169,23 +171,24 @@ export const AuthContextProvider = ({ children }: { children: ReactNode }) => {
 
     if (sessionError) {
       console.log("session error signing out: ", sessionError.message);
-      return;
+      return {success: false, data: "session error"};
     }
 
     if (!currentSession) {
       setSession(null);
       resetState();
-      return;
+      return {success: false, data: "There is no current session"};
     }
 
     const { error } = await supabase.auth.signOut({ scope: "local" });
 
     if (error) {
       console.log("sign out error ", error);
-      return;
+      return {success: false, data: "Sign Out Error"};
     }
     setSession(null);
     resetState();
+    return {success: true, data: null}
   };
 
   /* Since I am using Supabase free tier and want to protect my usage, I am uploading images to a private storage bucket.
