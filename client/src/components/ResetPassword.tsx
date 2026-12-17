@@ -22,10 +22,11 @@ export default function ResetPassword() {
 
     const token = turnstileRef.current?.getResponse() //could I just use turnstileToken
     //Thanks to geeks for geeks for this regex . https://www.geeksforgeeks.org/javascript/how-to-validate-email-address-using-regexp-in-javascript/
-    const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/;
+    const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-    if(regex.test(email)){
+    if(!regex.test(email)){
       setMessage("Please enter an email");
+      setSubmitting(false);
       return;
     }
 
@@ -42,7 +43,7 @@ export default function ResetPassword() {
         setSubmitting(true);
         return;
       }else {
-      setMessage("There was an error submitting this request");
+      setMessage("There was an error submitting this request.");
       setEmail("");
       setSubmitting(true);
       }
@@ -52,11 +53,11 @@ export default function ResetPassword() {
   return (
     <div className="form">
       <h1>Reset Password</h1>
-      <p>{message ? message : ""}</p>
+      <p id="message">{message ? message : ""}</p>
       <form onSubmit={(e) => resetRequest(e, email)}>
         { submitting === false && <div>
           <div className="inputs">
-            <input name="email" type="email" placeholder="you@example.com" onChange={e => setEmail(e.target.value)} value={email} required/>
+            <input id="reset-email" name="email" type="email" placeholder="you@example.com" onChange={e => setEmail(e.target.value)} value={email} required/>
           </div>
           <Turnstile
             ref={turnstileRef}
