@@ -30,39 +30,42 @@ export default function SignIn() {
     buttonText = "Log In";
   }
 
-  const handleSignIn = async (e : SyntheticEvent<HTMLFormElement>): Promise<void> => {
-    e.preventDefault();
-    setSubmitting(true);
+  const handleSignIn = async (e: SyntheticEvent<HTMLFormElement>): Promise<void> => {
+  e.preventDefault();
 
-    const token = turnstileRef.current?.getResponse();
-
-    if (!token) {
+  const token = turnstileRef.current?.getResponse();
+  if (!token) {
     setError("Please complete the verification first");
-    setSubmitting(false);
     return;
+  }
+  console.log("Sign in token : ", token)
+  setSubmitting(true);
+  setError("");
 
-  }
+  try {
     const res = await signInUser(email, password, token, hp);
-    
-      if(res?.success === true) {
-        turnstileRef.current?.reset();
-        setEmail("");
-        setPassword("");
-        setHp("");
-        navigate("/account");
-        setTurnstileToken("");
-        return;
-      } else {
-        turnstileRef.current?.reset();
-        
-        setError("Email or password is incorrect, please try again.");
-        setEmail("");
-        setPassword("");
-        setHp("");
-        setTurnstileToken("");
-      }
-      setSubmitting(false);
+
+    turnstileRef.current?.reset();
+    setTurnstileToken("");
+
+    if (res?.success) {
+      setEmail("");
+      setPassword("");
+      setHp("");
+      navigate("/account");
+      return;
+    }
+
+    setError("Email or password is incorrect, please try again.");
+    setEmail("");
+    setPassword("");
+    setHp("");
+  } catch {
+    setError("Sign-in failed. Please try again.");
+  } finally {
+    setSubmitting(false);
   }
+};
 
   const handleCheck = (e : ChangeEvent<HTMLInputElement>) => {
     visible ? setVisible(false) : setVisible(true);
@@ -107,7 +110,7 @@ export default function SignIn() {
           onChange={(e) => setPassword(e.target.value)} 
           placeholder="password" 
           required 
-          autoComplete="password"/>
+          autoComplete="current-password"/>
           </div>
           <div className="vis-div">
           <input 
