@@ -31,23 +31,28 @@ export default function ResetPassword() {
     }
 
     if (!token) {
-    setMessage("Please complete the verification first");
+    setMessage("Turnstile Token needed to submit.");
+    setSubmitting(false);
     return;
-  }
+    }
 
+    try {
     const res = await resetPassword(email, token);
-  
-      if(res.success){
-        setMessage("Request sent. Please check your email.");
-        setEmail("");
-        setSubmitting(true);
-        return;
-      }else {
-      setMessage("There was an error submitting this request.");
+
+    if (res?.success) {
+      setMessage("Request sent. Please check your email.");
       setEmail("");
-      setSubmitting(true);
-      }
-      setSubmitting(false);
+      return;                
+    }
+
+      setMessage("There was an error submitting this request.");
+    } catch {
+      setMessage("There was an error submitting this request.");
+    }
+
+  
+    setEmail("");
+    setSubmitting(false);
   };
   
   return (
@@ -65,7 +70,7 @@ export default function ResetPassword() {
             className="turnstile"
             onSuccess={setTurnstileToken}
             onError={() => setTurnstileToken("")}
-            onErrorCapture={() => setTurnstileToken("")}
+            onExpire={() => setTurnstileToken("")}
           />
           <button type="submit" disabled={!turnstileToken || submitting}>Submit</button>
         </div>}
