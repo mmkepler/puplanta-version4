@@ -25,7 +25,7 @@ type PopupData = {
     id: number;
     uuid: string;
     website: string;
-    votes: number;
+    votes: {up: number, down: number};
     slug: string;
     type: string;
 }
@@ -42,13 +42,13 @@ export default function Map({data}: MapProps) {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />{data.map((el) => <Marker position={el.position} key={el.id} icon={mapIcons}>
-          <Popup>
+          <Popup key={el.id}>
             <ul className="pins">
               <li className="pin-title">{el.title}</li>
               <li>{el.address.substring(0, el.address.indexOf(",") + 1)}</li>
               <li>{el.address.substring(el.address.indexOf(",") + 2)}</li>
               <li>
-                <Link to={`/${el.type}/${el.id}`} state={{data: el}}>Vote on this park</Link>
+                <Link id="link-location" to={`/${el.type}/${el.slug}`} state={{data: el}}>Vote on this {el.type.slice(0, -1)}</Link>
               </li>
             </ul>
           </Popup>
