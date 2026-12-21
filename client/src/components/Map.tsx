@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapContainer, TileLayer, useMap, Marker, Popup } from "react-leaflet";
+import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import { Icon } from 'leaflet';
 import { Link } from 'react-router-dom';
 import "../styles/maps.css";
@@ -16,6 +16,11 @@ const mapIcons = new Icon({
   shadowSize: [41, 41]
 });
 
+type Votes = {
+  up: number;
+  down: number;
+};
+
 type PopupData = {
     position: [number, number];
     title: string;
@@ -25,7 +30,7 @@ type PopupData = {
     id: number;
     uuid: string;
     website: string;
-    votes: {up: number, down: number};
+    votes: Votes;
     slug: string;
     type: string;
 }

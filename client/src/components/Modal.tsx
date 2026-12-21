@@ -6,7 +6,7 @@ import pawsdown from "../assets/paws-down.svg";
 import errorImage from "../assets/error.jpg"
 import { userAuth } from '../lib/context/AuthContext.jsx';
 import { userModal } from '../lib/context/ModalContext.js';
-import type { MouseEvent, KeyboardEvent } from 'react';
+import type { MouseEvent } from 'react';
 
 type ModalProps = {
   onClose: () => void;
@@ -47,8 +47,6 @@ export default function Modal({onClose, data} : ModalProps) {
     getUserData(userId);
     window.addEventListener("keydown", handleEscape);
   }, [])
-
-  //console.log("userDataArr", userData[type])
 
 
   const handleVote = async (e: MouseEvent<HTMLButtonElement>, choice: string) => {

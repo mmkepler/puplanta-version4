@@ -3,7 +3,6 @@ import { render, screen} from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Nav from "./Nav.tsx";
 
-
 const mocks = vi.hoisted(() => ({
   session: null as { user: { id: string } } | null,
 }));

@@ -38,7 +38,7 @@ export default function SignIn() {
     setError("Please complete the verification first");
     return;
   }
-  console.log("Sign in token : ", token)
+
   setSubmitting(true);
   setError("");
 

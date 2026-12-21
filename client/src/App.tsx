@@ -1,5 +1,4 @@
 import { Routes, Route } from 'react-router-dom';
-import { createClient } from '@supabase/supabase-js';
 import About from './components/About.js';
 import Account from './components/Account.js';
 import CheckEmail from './components/CheckEmail.js';

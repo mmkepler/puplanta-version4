@@ -1,10 +1,13 @@
 import supabase  from "../lib/supabase.js";
-import { useEffect, useRef, useState, } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState, } from "react";
 import Map from "./Map.jsx";
 import SEO from "./SEO.js";
 import  "../styles/parks.css"
 import { Link } from "react-router-dom";
+
+type Votes = {
+  up: number, down: number
+}
 
 type Park = {
   id: number;
@@ -16,7 +19,7 @@ type Park = {
   address: string;
   google: string;
   website: string;
-  votes: number;
+  votes: Votes;
   slug: string;
 };
 
@@ -52,7 +55,7 @@ export default function Parks() {
     id: number;
     uuid: string;
     website: string;
-    votes: number;
+    votes: {up: number, down: number};
     slug: string;
     type: "parks";
     }

@@ -4,7 +4,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { userAuth } from '../lib/context/AuthContext.jsx';
 import { Turnstile } from '@marsidev/react-turnstile';
 import type { TurnstileInstance } from '@marsidev/react-turnstile';
-import type { MouseEvent } from 'react';
 import type { ChangeEvent } from 'react';
 import type { SyntheticEvent } from 'react';
 
@@ -44,7 +43,6 @@ export default function SignUp() {
   }
     const res = await signUpUser(email, password, username, token, hp);
 
-    console.log("sign up res ", res);
       if(res.success){
         setPassword("");
         setEmail("");

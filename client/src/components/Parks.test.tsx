@@ -4,11 +4,6 @@ import { MemoryRouter } from "react-router-dom";
 
 import Parks from "./Parks.tsx";
 
-/*
-Things to test
-1. does the map load
-2. do the parks load
-*/
 const mocks = vi.hoisted(() => ({
   select: vi.fn(),
 }));

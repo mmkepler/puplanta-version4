@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import supabase  from "../lib/supabase.js";
 import { useState } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useNavigate} from 'react-router-dom';
 import type { MouseEvent } from 'react';
 import "../styles/parks.css";
 import pawsup from "../assets/paws-up.svg";

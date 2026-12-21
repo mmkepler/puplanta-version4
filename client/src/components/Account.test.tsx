@@ -1,12 +1,9 @@
 import { describe, it, vi, expect, afterEach, beforeEach } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { userEvent } from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { useEffect, forwardRef, useImperativeHandle} from "react";
 import defaultAvatar from "../assets/default_avatar.png";
 import loadingAvatar from "../assets/loading_avatar.png";
 import Account  from "./Account.tsx";
-import Home from "./Home.tsx";
 import PrivateRoute from "../lib/ProtectedRoute.tsx";
 
 const authMocks = vi.hoisted(() => ({

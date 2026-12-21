@@ -1,10 +1,6 @@
-import { describe, it, vi, expect, afterEach, beforeEach } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { userEvent } from "@testing-library/user-event";
+import { describe, it, expect, afterEach} from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { useEffect, forwardRef, useImperativeHandle} from "react";
-
-
 import MobileNav from "./MobileNav.tsx";
 import { AuthContextProvider } from "../lib/context/AuthContext.tsx";
 

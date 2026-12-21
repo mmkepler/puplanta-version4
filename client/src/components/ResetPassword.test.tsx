@@ -1,25 +1,9 @@
 import { describe, it, vi, expect, afterEach, beforeEach } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter, Routes, Route } from "react-router-dom";
-import ProtectedRoute from "../lib/ProtectedRoute.tsx";
+import { MemoryRouter} from "react-router-dom";
 import { useEffect, forwardRef, useImperativeHandle} from "react";
 import { userEvent } from "@testing-library/user-event";
 import ResetPassword from "./ResetPassword.tsx";
-
-/*
-tests: 
-done 1. submits successfully, message to check email shows
-done 2. fails, errors show
-done 3. Turnstile token never comes
-done 4. email empty
-done 5. button disabled while function running
-done 6. turnstile loads
-done 7.  email address wrong format
-done 8.  Form can be sumitted with keyboard
-9.  
-
-
-*/
 
 const turnstileMock = vi.hoisted(() => ({ loading: false }));
 

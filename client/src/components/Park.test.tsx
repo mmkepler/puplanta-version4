@@ -1,8 +1,6 @@
 import { describe, it, vi, expect, afterEach, beforeEach } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { userEvent } from "@testing-library/user-event";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { useEffect, forwardRef, useImperativeHandle} from "react";
 import Park from "./Park.tsx";
 
 const mockRequest = vi.hoisted(() => vi.fn());

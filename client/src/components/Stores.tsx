@@ -5,7 +5,10 @@ import SEO from "./SEO.js";
 import  "../styles/stores.css"
 import { Link } from "react-router-dom";
 
-
+type Votes = {
+  up: number;
+  down: number;
+};
 type Store = {
   id: number;
   uuid: string;
@@ -16,7 +19,7 @@ type Store = {
   address: string;
   google: string;
   website: string;
-  votes: number;
+  votes: Votes;
   slug: string;
 };
 
@@ -42,6 +45,8 @@ export default function Stores() {
     setStores(data ?? []);
   }
 
+  
+
   type tempStore = {
     position: [number, number];
     title: string;
@@ -51,7 +56,7 @@ export default function Stores() {
     id: number;
     uuid: string;
     website: string;
-    votes: number;
+    votes: Votes;
     slug: string;
     type: "stores";
     }

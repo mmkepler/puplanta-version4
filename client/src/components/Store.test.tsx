@@ -1,5 +1,5 @@
 import { describe, it, vi, expect, afterEach, beforeEach } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen} from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import Store from "./Store.tsx";
 

@@ -1,4 +1,4 @@
-import { describe, it, vi, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, afterEach } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import NotFound from "./NotFound.tsx";
@@ -31,7 +31,5 @@ describe("Tests for Not Found page", () => {
     })
 
   });
-
-  
 
 });

@@ -1,19 +1,8 @@
-import { describe, it, vi, expect, afterEach, beforeEach } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { userEvent } from "@testing-library/user-event";
+import { describe, it, vi, expect, afterEach } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { useEffect, forwardRef, useImperativeHandle} from "react";
 import MapView from "./Map.tsx";
 
-
-/*
-1.  A popup for a marker will have the address on it
-2.  A popup has a title on it
-3.  A popup has a link, if clicked takes you to the page of location
-
-
-
-*/
 
 vi.mock("react-leaflet", () => ({
   MapContainer: ({ children, center, zoom }: any) => (
