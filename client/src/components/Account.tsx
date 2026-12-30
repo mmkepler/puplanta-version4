@@ -7,7 +7,7 @@ import default_avatar from "../assets/default_avatar.png";
 import loading_avatar from "../assets/loading_avatar.png";
 
 export default function Account() {
-  const { session, signOut, username, getUserData, userData, uploadImage, reqImageURL, deleteUser } = userAuth();
+  const { session, signOut, username, getUserData, userData, uploadImage, reqImageURL, deleteUser, clearAuthState } = userAuth();
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement | null>(null);
   const userId: string | undefined = session?.user?.id;
@@ -133,7 +133,7 @@ export default function Account() {
         return;
       }
       //open modal window
-      await signOut();
+      clearAuthState();
       navigate("/");
     } catch (err){
       setError("Unable to delete account.");

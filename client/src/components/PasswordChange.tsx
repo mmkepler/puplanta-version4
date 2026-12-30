@@ -136,9 +136,9 @@ export default function PasswordChange() {
       {visible && 
       <form onSubmit={handleSubmit}>
         <div className="inputs">
-         <input type={pwvisible ? "text" : "password"} placeholder="old password" name="oldpassword" value={oldPassword} onChange={e => setOldPassword(e.target.value)} required/>
-         <input type={pwvisible ? "text" : "password"} placeholder="new password" name="password" value={password} onChange={e => setPassword(e.target.value)} required/>
-         <input type={pwvisible ? "text" : "password"} placeholder="confirm password" name="confirmpassword" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} required/>
+         <input type={pwvisible ? "text" : "password"} placeholder="old password" name="oldpassword" value={oldPassword} onChange={e => setOldPassword(e.target.value)} autoComplete="old-password" required/>
+         <input type={pwvisible ? "text" : "password"} placeholder="new password" name="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete="new-password" required/>
+         <input type={pwvisible ? "text" : "password"} placeholder="confirm password" name="confirmpassword" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} autoComplete="new-password" required/>
         <div className="vis-div">
           <input 
           type="checkbox" 

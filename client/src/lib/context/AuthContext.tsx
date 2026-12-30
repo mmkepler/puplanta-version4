@@ -122,6 +122,7 @@ export const AuthContextProvider = ({ children }: { children: ReactNode }) => {
         setSession(newSession);
       }
 
+        console.log("sign in response data : ", response.data)
       return response.data;
     } catch (err) {
       return { success: false, data: err };
@@ -204,11 +205,15 @@ export const AuthContextProvider = ({ children }: { children: ReactNode }) => {
     try {
       const response = await axios.post<ApiResponse<SignedUrlData>>(`${API_URL}/reqimageurl`, { path });
 
-      if (response.data.success) {
+      if (response.data.success && response.data.data) {
         return response.data.data.signedUrl;
+      } else {
+        return defaultImg;
       }
+      console.log("Reqimg data : ", response.data.data);
       return defaultImg;
-    } catch {
+    } catch (err){
+      console.log("Reqimg data : ", err);
       return defaultImg;
     }
   };

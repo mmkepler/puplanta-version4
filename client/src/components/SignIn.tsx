@@ -34,6 +34,7 @@ export default function SignIn() {
   e.preventDefault();
 
   const token = turnstileRef.current?.getResponse();
+
   if (!token) {
     setError("Please complete the verification first");
     return;
@@ -44,6 +45,7 @@ export default function SignIn() {
 
   try {
     const res = await signInUser(email, password, token, hp);
+    console.log("Sign in res : ", res.data)
 
     turnstileRef.current?.reset();
     setTurnstileToken("");
